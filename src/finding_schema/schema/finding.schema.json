@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/John-Axe/finding-schema/blob/main/schema/finding.schema.json",
+  "title": "Finding",
+  "description": "Canonical shape for a single security finding emitted by any tool in the ecosystem (dlp-secret-pii-scanner, iam-privesc-mapper, aws-auto-remediation, detection-as-code, and the Tier-2 tools). One finding per line in a .jsonl file; consumed by Promtail/Loki/Grafana and by the portfolio site.",
+  "type": "object",
+  "required": ["id", "source", "timestamp", "severity", "category", "title", "description"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Stable unique id for this finding instance, e.g. uuid4."
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Repo/tool that produced the finding, e.g. 'dlp-secret-pii-scanner'."
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO-8601 UTC timestamp of when the finding was generated."
+    },
+    "severity": {
+      "type": "string",
+      "enum": ["critical", "high", "medium", "low", "info"]
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "secret",
+        "pii",
+        "privesc",
+        "network-recon",
+        "intrusion",
+        "firewall",
+        "integrity",
+        "phishing",
+        "vuln",
+        "cloud-misconfig"
+      ],
+      "description": "Broad domain area of the finding. Extend this list (and the Pydantic Category literal in finding_schema.model) when a new tool needs a category that doesn't fit."
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Short human-readable summary, e.g. 'AWS Secret Access Key'."
+    },
+    "description": {
+      "type": "string",
+      "description": "Longer explanation of what was found and why it matters."
+    },
+    "resource": {
+      "type": ["string", "null"],
+      "description": "The concrete thing the finding is about: a file path, an IP, an IAM ARN, a URL, an S3 bucket name, etc."
+    },
+    "mitre_attack": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^T[0-9]{4}(\\.[0-9]{3})?$" },
+      "default": [],
+      "description": "MITRE ATT&CK technique IDs, e.g. ['T1552.001']."
+    },
+    "owasp": {
+      "type": "array",
+      "items": { "type": "string" },
+      "default": [],
+      "description": "OWASP Top 10 category IDs, e.g. ['A02:2021']."
+    },
+    "remediation": {
+      "type": ["string", "null"],
+      "description": "Suggested or already-taken remediation, if applicable."
+    },
+    "raw": {
+      "type": "object",
+      "default": {},
+      "description": "Source-specific payload that doesn't fit the common fields above (e.g. a tool's own finer-grained category, rule_id, enabling_permissions, etc). Never parsed generically by dashboards — always additive."
+    }
+  }
+}

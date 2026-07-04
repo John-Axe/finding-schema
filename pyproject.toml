@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "finding-schema"
+version = "0.1.0"
+description = "Canonical security-finding schema and Pydantic model shared across the security-engineering portfolio ecosystem."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "John-Axe" }]
+keywords = ["security", "schema", "findings", "observability"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Topic :: Security",
+]
+dependencies = ["pydantic>=2.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4", "jsonschema>=4.20"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+finding_schema = ["schema/finding.schema.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

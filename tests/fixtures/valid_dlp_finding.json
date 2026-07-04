@@ -1,0 +1,20 @@
+{
+  "id": "b3f2a6b0-6e2e-4e9a-9c2a-2f6b1a2d9e11",
+  "source": "dlp-secret-pii-scanner",
+  "timestamp": "2026-07-04T02:00:00+00:00",
+  "severity": "critical",
+  "category": "secret",
+  "title": "AWS Secret Access Key",
+  "description": "Detected a likely AWS secret access key in source.",
+  "resource": "src/app.py:10",
+  "mitre_attack": ["T1552.001"],
+  "owasp": ["A02:2021"],
+  "remediation": "Rotate the key and remove it from git history.",
+  "raw": {
+    "rule_id": "aws_secret_key",
+    "file": "src/app.py",
+    "line": 10,
+    "column": 5,
+    "redacted": "wJal****EKEY"
+  }
+}

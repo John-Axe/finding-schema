@@ -1,0 +1,9 @@
+{
+  "id": "b3f2a6b0-6e2e-4e9a-9c2a-2f6b1a2d9e11",
+  "source": "dlp-secret-pii-scanner",
+  "timestamp": "2026-07-04T02:00:00+00:00",
+  "severity": "extremely-bad",
+  "category": "secret",
+  "title": "AWS Secret Access Key",
+  "description": "Invalid because severity is not one of the allowed enum values."
+}
